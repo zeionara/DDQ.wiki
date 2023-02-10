@@ -1,10 +1,6 @@
-#### [[Home]]
-
-### Execution
-
-#### [[Training]]
-#### [[WarmingUp]]
-
-### Object model
-
-#### [[User]]
+- [[Home]]
+- Execution
+    - [[Training]]
+    - [[WarmingUp]]
+- Object model
+    - [[User]]
