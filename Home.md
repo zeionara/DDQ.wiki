@@ -7,6 +7,7 @@ stateDiagram-v2
 direction TB
 
 diaact_nl_pairs: dialogue act nl pairs
+world_model: world model
 
 classDef corpus stroke:green
 classDef vocabulary stroke:red
@@ -20,6 +21,9 @@ classDef model stroke:violet
 [*] --> nlu:::model
 [*] --> nlg:::model
 [*] --> diaact_nl_pairs
+
+nlu --> world_model:::model
+nlg --> world_model
 ```
 
 # Training data
@@ -164,4 +168,20 @@ In total there are 1198 values provided for all slots if we sum up the quantitie
 
 ## Models
 
-This section is yet to be written...
+### NLG
+
+Nlg model is used to convert sampled actions to natural language. In most cases it uses a lits of predefined `nl pairs`, but when there is no matching pair with needed `dialog act` and list of `inform` and `request` slots, it uses an `LSTM` model with `tanh` before output gate.
+
+To put `dialog act` and `slots` to the lstm cell they are one-hot encoded and one-hot encoded words are passed as well (looks like there is just one word `s_o_s`).
+
+### NLU
+
+Nlu model can be used for generating actions from raw text. It works by annotating agent's text with `BIO` slot tags (the `dialog act` is hard-coded to be `inform`) using `lstm` or `bilstm` model and then converting result to an `action` object.
+
+### World model
+
+World model can be used by `dialog manager` instead of `user model`. It consists of three layers:
+
+1. (Input) linear layer to project `agent act` and `state` (state somehow depends on the dialog act and slots);
+1. Non-linearity (`tanh`);
+1. (Output) linear layer to project output from the previous layer to `reward`, `term` (whether dialog finished or not) and `user action`.

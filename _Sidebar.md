@@ -3,4 +3,5 @@
     - [[Training]]
     - [[WarmingUp]]
 - Object model
+    - [[Architecture]]
     - [[User]]
