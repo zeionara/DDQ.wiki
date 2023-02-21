@@ -5,3 +5,6 @@
 - Object model
     - [[Architecture]]
     - [[User]]
+    - [[Agent]]
+    - [[State Tracker|StateTracker]]
+    - [[Reward]]
