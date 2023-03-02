@@ -102,8 +102,7 @@ state DialogManager.init {
 state User.init {
     [*] --> sample_goal
     sample_goal --> sample_action
-    sample_action --> StateTracker.update
-    StateTracker.update --> StateTracker.push_user_start_action
+    sample_action --> StateTracker.push_user_start_action
     StateTracker.push_user_start_action --> [*]
 
     Note right of StateTracker.push_user_start_action: Write user action to the dialog history, increment turn counter
